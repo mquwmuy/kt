@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<notebook xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="lala2.xsd">
+   <offices>
+      <office code="msk">москва</office>
+      <office code="spb">питер</office>
+   </offices>
+   <person id="p1" office="msk">
+      <name>
+         <first>Мая</first>
+         <surname>Маевна</surname>
+      </name>
+      <address>
+         <city>Санкт-Петербург</city>
+         <street>Пушкина ул.</street>
+         <index>100000</index>
+      </address>
+      <phones>
+         <phone type="work">123-45-67</phone>
+         <phone type="home">800-55-35</phone>
+      </phones>
+   </person>
+   <person id="p2" office="spb">
+      <name>
+         <first>Сеня</first>
+         <surname>Сенькович</surname>
+      </name>
+      <address>
+         <city>Санкт-Петербург</city>
+         <street>Мурино</street>
+         <index>000000</index>
+      </address>
+      <phones>
+         <phone>111-11-11</phone>
+      </phones>
+   </person>
+</notebook>

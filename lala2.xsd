@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <xsd:element name="notebook">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element ref="offices"/>
+            <xsd:element ref="person" minOccurs="1" maxOccurs="unbounded"/>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+
+   <xsd:element name="offices">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element ref="office" minOccurs="1" maxOccurs="unbounded"/>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+
+   <xsd:element name="office">
+      <xsd:complexType>
+         <xsd:simpleContent>
+            <xsd:extension base="xsd:string">
+               <xsd:attribute name="code" type="xsd:string" use="required"/>
+            </xsd:extension>
+         </xsd:simpleContent>
+      </xsd:complexType>
+   </xsd:element>
+
+   <xsd:element name="person">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element ref="name"/>
+            <xsd:element ref="address"/>
+            <xsd:element ref="phones"/>
+         </xsd:sequence>
+         <xsd:attribute name="id" type="xsd:string" use="required"/>
+         <xsd:attribute name="office" type="xsd:string" use="required"/>
+      </xsd:complexType>
+   </xsd:element>
+
+   <xsd:element name="name">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element ref="first"/>
+            <xsd:element ref="surname"/>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+
+   <xsd:element name="first" type="xsd:string"/>
+   <xsd:element name="surname" type="xsd:string"/>
+
+   <xsd:element name="address">
+      <xsd:complexType>
+         <xsd:all>
+            <xsd:element ref="city"/>
+            <xsd:element ref="street"/>
+            <xsd:element ref="index"/>
+         </xsd:all>
+      </xsd:complexType>
+   </xsd:element>
+
+   <xsd:element name="city" type="xsd:string"/>
+   <xsd:element name="street" type="xsd:string"/>
+
+   <xsd:element name="index">
+      <xsd:simpleType>
+         <xsd:restriction base="xsd:string">
+            <xsd:pattern value="\d{6}"/>
+         </xsd:restriction>
+      </xsd:simpleType>
+   </xsd:element>
+
+   <xsd:element name="phones">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element ref="phone" minOccurs="0" maxOccurs="unbounded"/>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+
+   <xsd:element name="phone">
+      <xsd:complexType>
+         <xsd:simpleContent>
+            <xsd:extension base="xsd:string">
+               <xsd:attribute name="type" default="work">
+                  <xsd:simpleType>
+                     <xsd:restriction base="xsd:string">
+                        <xsd:enumeration value="work"/>
+                        <xsd:enumeration value="home"/>
+                     </xsd:restriction>
+                  </xsd:simpleType>
+               </xsd:attribute>
+            </xsd:extension>
+         </xsd:simpleContent>
+      </xsd:complexType>
+   </xsd:element>
+</xsd:schema>
